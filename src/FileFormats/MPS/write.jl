@@ -227,7 +227,8 @@ function _extract_terms(
     func::MOI.ScalarAffineFunction,
     flip_sign::Bool = false,
 ) where {T}
-    for term in func.terms
+    # Readers disagree on repeated (column, row) entries, so merge them here.
+    for term in MOI.Utilities.canonical(func).terms
         column = var_to_column[term.variable]
         coef = flip_sign ? -term.coefficient : term.coefficient
         push!(coefficients[column], (row_name, coef))
@@ -242,7 +243,7 @@ function _extract_terms(
     func::MOI.ScalarQuadraticFunction,
     flip_sign::Bool = false,
 ) where {T}
-    for term in func.affine_terms
+    for term in MOI.Utilities.canonical(func).affine_terms
         column = var_to_column[term.variable]
         coef = flip_sign ? -term.coefficient : term.coefficient
         push!(coefficients[column], (row_name, coef))

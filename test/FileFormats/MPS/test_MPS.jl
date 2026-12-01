@@ -1664,6 +1664,35 @@ function test_duplicate_coefficient()
     return
 end
 
+function test_write_repeated_terms()
+    _test_write_to_file(
+        """
+        variables: x, y
+        minobjective: 1.0 * x + 2.0 * x + 1.5 * y
+        c: 1.0 * x + 1.0 * y + 3.0 * y <= 4.0
+        """,
+        """
+        NAME
+        ROWS
+         N  OBJ
+         L  c
+        COLUMNS
+            x         c         1
+            x         OBJ       3
+            y         c         4
+            y         OBJ       1.5
+        RHS
+            rhs       c         4
+        RANGES
+        BOUNDS
+         FR bounds    x
+         FR bounds    y
+        ENDATA
+        """,
+    )
+    return
+end
+
 function test_issue_2792()
     src = """
     NAME
